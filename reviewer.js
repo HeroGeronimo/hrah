@@ -10,9 +10,12 @@ const runningBanner = document.querySelector(".running");
 const restaurantSelect = document.querySelector(".rating-form select");
 const scoreSelects = document.querySelectorAll(".score-inputs select");
 const saveRatingButton = document.querySelector(".save-rating-button");
+const ratingMessage = document.getElementById("rating-message");
 const restaurantForm = document.querySelector(".restaurant-form");
 const restaurantNameInput = restaurantForm.querySelector("input[type='text']");
 const restaurantCommentInput = restaurantForm.querySelectorAll("input[type='text']")[1];
+const restaurantInactiveInput = document.getElementById("restaurant-inactive");
+const restaurantMessage = document.getElementById("restaurant-message");
 
 let activeReviewer = null;
 let activeKeyword = "";
@@ -30,6 +33,11 @@ function scoreValue(score) {
 function setMessage(message, isError = false) {
     loginMessage.textContent = message;
     loginMessage.style.color = isError ? "#f05363" : "black";
+}
+
+function setFormMessage(element, message, isError = false) {
+    element.textContent = message;
+    element.style.color = isError ? "#f05363" : "black";
 }
 
 scoreSelects.forEach((select) => {
@@ -135,11 +143,11 @@ saveRatingButton.addEventListener("click", async () => {
     const { error } = await supabaseClient.rpc("save_rating", payload);
 
     if (error) {
-        setMessage(error.message, true);
+        setFormMessage(ratingMessage, error.message, true);
         return;
     }
 
-    setMessage("Saved.");
+    setFormMessage(ratingMessage, "Scores saved.");
 });
 
 restaurantForm.addEventListener("submit", async (event) => {
@@ -150,7 +158,7 @@ restaurantForm.addEventListener("submit", async (event) => {
     const comment = restaurantCommentInput.value.trim();
 
     if (!name) {
-        setMessage("Restaurant name is required.", true);
+        setFormMessage(restaurantMessage, "Restaurant name is required.", true);
         return;
     }
 
@@ -158,15 +166,17 @@ restaurantForm.addEventListener("submit", async (event) => {
         p_keyword: activeKeyword,
         p_name: name,
         p_comment: comment,
+        p_is_active: !restaurantInactiveInput.checked,
     });
 
     if (error) {
-        setMessage(error.message, true);
+        setFormMessage(restaurantMessage, error.message, true);
         return;
     }
 
     restaurantNameInput.value = "";
     restaurantCommentInput.value = "";
-    setMessage("Restaurant added.");
+    restaurantInactiveInput.checked = false;
+    setFormMessage(restaurantMessage, "Restaurant added.");
     await loadRestaurants();
 });

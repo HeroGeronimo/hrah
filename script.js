@@ -388,6 +388,7 @@ function renderSupabaseRatings(restaurants, scores, reviewers) {
         }).join("");
 
         const hasLogo = Boolean(row.restaurant.logo_name);
+        const inactiveClass = row.restaurant.is_active === false ? "place-inactive" : "";
 
         table.innerHTML += `
 <tr class="table-row">
@@ -395,7 +396,7 @@ function renderSupabaseRatings(restaurants, scores, reviewers) {
         <h1>#${index + 1}</h1>
     </td>
     <td class="table-name">
-        <div class="place ${hasLogo ? "" : "place-no-logo"}">
+        <div class="place ${hasLogo ? "" : "place-no-logo"} ${inactiveClass}">
             <div class="placename">
                 <h2>${row.restaurant.name}</h2>
                 <h4>${row.restaurant.comment || ""}</h4>
@@ -419,7 +420,7 @@ async function loadSupabaseLeaderboard() {
     if (!supabaseClient) return;
 
     const [restaurantsResult, ratingsResult, reviewersResult] = await Promise.all([
-        supabaseClient.from("restaurants").select("id, name, comment, logo_name").order("name"),
+        supabaseClient.from("restaurants").select("id, name, comment, logo_name, is_active").order("name"),
         supabaseClient.from("ratings").select("restaurant_id, reviewer_id, food, interior, service, price"),
         supabaseClient.from("reviewer_public").select("id, name, class_name, color").order("name"),
     ]);

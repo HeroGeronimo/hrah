@@ -116,6 +116,19 @@ button {
     padding: 14px 18px;
 }
 
+.checkbox-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.checkbox-row input {
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    accent-color: black;
+}
+
 button {
     cursor: pointer;
     background: black;
@@ -127,6 +140,12 @@ button {
     margin: 0;
     color: #f05363;
     font: 700 14px 'Archivo', sans-serif;
+}
+
+.form-message {
+    min-height: 22px;
+    margin: 0;
+    font: 700 16px 'Archivo', sans-serif;
 }
 
 .reviewer-header {

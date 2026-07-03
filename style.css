@@ -215,6 +215,15 @@ td {
     grid-template-columns: minmax(0, 1fr);
 }
 
+.place-inactive {
+    background: black;
+    color: #fefce6;
+}
+
+.place-inactive .placelogo img {
+    filter: grayscale(1) invert(1) contrast(1.2);
+}
+
 .placename {
     min-width: 0;
     max-width: 100%;

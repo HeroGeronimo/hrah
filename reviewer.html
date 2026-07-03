@@ -64,13 +64,16 @@
                 </div>
 
                 <button class="save-rating-button" type="button">Save Rating</button>
+                <p class="form-message" id="rating-message" aria-live="polite"></p>
             </form>
 
             <form class="restaurant-form">
                 <h2>Add Restaurant</h2>
                 <label>Name<input type="text"></label>
                 <label>Comment<input type="text"></label>
+                <label class="checkbox-row"><input type="checkbox" id="restaurant-inactive"> Not operating anymore</label>
                 <button type="submit">Add Restaurant</button>
+                <p class="form-message" id="restaurant-message" aria-live="polite"></p>
             </form>
         </section>
     </main>
