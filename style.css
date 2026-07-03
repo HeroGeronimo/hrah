@@ -163,6 +163,21 @@ table {
     border-left: 3px solid black;
 }
 
+.reviewer-link {
+    border: 3px solid black;
+    border-radius: 18px;
+    color: black;
+    font: 700 13px 'Archivo', sans-serif;
+    line-height: 1;
+    padding: 6px 10px;
+    text-decoration: none;
+}
+
+.reviewer-link:hover {
+    background: black;
+    color: #fefce6;
+}
+
 .table-row {
     margin: 2px;
     width: 100%;
