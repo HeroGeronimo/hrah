@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>put some numbers</title>
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@1&f[]=archivo@1,2&display=swap" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+    <link href="reviewer.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="running">
+        <div class="running_inner">
+            <h1 class="pagetitle running_line">
+                ALERT !!! A FOOD REVIEWER AT YOUR PLACE !!!
+            </h1>
+            <h1 class="pagetitle running_line">
+                ALERT !!! A FOOD REVIEWER AT YOUR PLACE !!!
+            </h1>
+        </div>
+    </div>
+
+    <main class="reviewer-page">
+        <section class="keyword-panel" id="keyword-panel">
+            <h1>Reviewer Login</h1>
+            <form class="keyword-form" id="keyword-form">
+                <label for="keyword-input">Keyword</label>
+                <div class="keyword-row">
+                    <input id="keyword-input" name="keyword" type="password" autocomplete="current-password" required>
+                    <button type="submit">Enter</button>
+                </div>
+                <p class="login-message" id="login-message" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section class="reviewer-workspace" id="reviewer-workspace" hidden>
+            <div class="reviewer-header">
+                <div>
+                    <h1 id="reviewer-name">Reviewer</h1>
+                </div>
+            </div>
+
+            <form class="rating-form">
+                <label>
+                    Restaurant
+                    <select>
+                        <option>Tashir Pizza</option>
+                        <option>Twins Smashburgers</option>
+                        <option>Queen Burger</option>
+                        <option>Burgery</option>
+                        <option>Kentucky Fried Chicken</option>
+                        <option>Mr. Gyros</option>
+                        <option>Black Angus Burger</option>
+                    </select>
+                </label>
+
+                <div class="score-inputs">
+                    <label>Food<select name="food"></select></label>
+                    <label>Interior<select name="interior"></select></label>
+                    <label>Service<select name="service"></select></label>
+                    <label>Price<select name="price"></select></label>
+                </div>
+
+                <button class="save-rating-button" type="button">Save Rating</button>
+            </form>
+
+            <form class="restaurant-form">
+                <h2>Add Restaurant</h2>
+                <label>Name<input type="text"></label>
+                <label>Comment<input type="text"></label>
+                <button type="submit">Add Restaurant</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <script src="supabase-config.js"></script>
+    <script src="reviewer.js"></script>
+</body>
+
+</html>

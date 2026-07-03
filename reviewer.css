@@ -1,0 +1,237 @@
+.running {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: black;
+    color: #fefce6;
+}
+
+.running_inner {
+    display: flex;
+}
+
+.running_line {
+    flex-shrink: 0;
+    margin: 0;
+    min-width: 100%;
+    white-space: nowrap;
+    animation-name: runningLine;
+    animation-duration: 20s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes runningLine {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+.reviewer-page {
+    width: min(980px, calc(100% - 24px));
+    margin: 28px auto;
+}
+
+.keyword-panel,
+.reviewer-workspace,
+.rating-form,
+.restaurant-form {
+    box-sizing: border-box;
+}
+
+.keyword-panel,
+.reviewer-workspace {
+    border: 4px solid black;
+    border-radius: 30px;
+    padding: 18px;
+    background: #fefce6;
+}
+
+.keyword-panel h1,
+.reviewer-header h1 {
+    font-size: clamp(46px, 8vw, 92px);
+    line-height: 0.9;
+}
+
+.keyword-form,
+.rating-form,
+.restaurant-form {
+    display: grid;
+    gap: 14px;
+}
+
+.keyword-form {
+    margin-top: 22px;
+}
+
+.keyword-form label,
+.rating-form label,
+.restaurant-form label {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+}
+
+.keyword-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+}
+
+input,
+select,
+button {
+    min-width: 0;
+    box-sizing: border-box;
+    border: 4px solid black;
+    border-radius: 24px;
+    background: #fefce6;
+    color: black;
+    font: 700 18px 'Archivo', sans-serif;
+    padding: 12px 14px;
+}
+
+.rating-form > label {
+    font-size: 24px;
+}
+
+.rating-form > label select {
+    width: 100%;
+    margin-top: 8px;
+    font-size: 28px;
+    padding: 14px 18px;
+}
+
+.restaurant-form label {
+    font-size: 24px;
+}
+
+.restaurant-form input {
+    width: 100%;
+    margin-top: 8px;
+    font-size: 28px;
+    padding: 14px 18px;
+}
+
+button {
+    cursor: pointer;
+    background: black;
+    color: #fefce6;
+}
+
+.login-message {
+    min-height: 20px;
+    margin: 0;
+    color: #f05363;
+    font: 700 14px 'Archivo', sans-serif;
+}
+
+.reviewer-header {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.reviewer-header h1 {
+    display: block;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.score-inputs {
+    display: grid;
+    grid-template-columns: repeat(4, 132px);
+    gap: 14px;
+    align-items: end;
+    justify-content: start;
+    width: 100%;
+    max-width: 100%;
+    margin: 6px auto 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+}
+
+.save-rating-button {
+    margin-top: 28px;
+}
+
+.score-inputs label {
+    display: grid;
+    gap: 8px;
+    width: 132px;
+    font-size: 18px;
+    text-align: center;
+}
+
+.score-inputs select {
+    width: 132px;
+    height: 74px;
+    border-radius: 30px;
+    font: 700 38px 'Clash Display', sans-serif;
+    padding: 4px 12px;
+    text-align: center;
+}
+
+.rating-form,
+.restaurant-form {
+    border-top: 4px solid black;
+    padding-top: 18px;
+}
+
+.restaurant-form {
+    margin-top: 22px;
+}
+
+.restaurant-form h2 {
+    font-size: 42px;
+    line-height: 1;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 720px) {
+    .reviewer-page {
+        width: calc(100% - 20px);
+        margin-top: 18px;
+    }
+
+    .keyword-panel,
+    .reviewer-workspace {
+        border-radius: 24px;
+        padding: 12px;
+    }
+
+    .keyword-row,
+    .reviewer-header {
+        grid-template-columns: 1fr;
+        display: grid;
+    }
+
+    .score-inputs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 132px));
+        gap: 12px;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .reviewer-header {
+        align-items: stretch;
+    }
+
+    input,
+    .rating-form > label select,
+    button {
+        width: 100%;
+    }
+}

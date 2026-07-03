@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>food rating</title>
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@1&f[]=archivo@1,2&display=swap" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+    <h1 class="pagetitle">
+        Food Ratings
+    </h1>
+    <div class="reviewer-legend-shell">
+        <div class="reviewer-legend">
+            <div class="legend-item Haml">
+                <h2>Haml</h2>
+            </div>
+            <div class="legend-item Razm">
+                <h2>Razm</h2>
+            </div>
+            <div class="legend-item Aram">
+                <h2>Aram</h2>
+            </div>
+            <div class="legend-item Hayk">
+                <h2>Hayk</h2>
+            </div>
+            <div class="score-key" aria-label="Score order: food, interior, service, price">
+                <span>food</span>
+                <span>interior</span>
+                <span>service</span>
+                <span>price</span>
+            </div>
+        </div>
+    </div>
+    <div class="ratings-shell">
+        <table id="rating-table">
+            <colgroup>
+                <col class="rank-col">
+                <col class="place-col">
+                <col class="score-col">
+                <col class="score-col">
+                <col class="score-col">
+                <col class="score-col">
+                <col class="overall-col">
+            </colgroup>
+
+        </table>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
