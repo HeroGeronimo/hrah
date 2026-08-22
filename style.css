@@ -230,6 +230,10 @@ td {
     grid-template-columns: minmax(0, 1fr);
 }
 
+.place-no-logo .placelogo {
+    display: none;
+}
+
 .place-inactive {
     background: black;
     color: #fefce6;
@@ -472,6 +476,10 @@ td {
         border-radius: 24px;
         grid-template-columns: minmax(0, 1fr) 50px;
         align-items: center;
+    }
+
+    .place-no-logo {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .placename {

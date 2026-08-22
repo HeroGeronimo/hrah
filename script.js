@@ -266,7 +266,7 @@ for (let i = 0; i < overallRatings.length; i++) {
                 <h4>${ratings[overallRatings[i]["index"]]["address"]}</h4>
             </div>
             <div class="placelogo">
-                <img src="logos/${ratings[overallRatings[i]["index"]]["logoname"]}" alt="${ratings[overallRatings[i]["index"]]["placename"]}" onerror="this.closest('.placelogo').hidden = true;">
+                <img src="logos/${ratings[overallRatings[i]["index"]]["logoname"]}" alt="${ratings[overallRatings[i]["index"]]["placename"]}" onerror="this.closest('.place').classList.add('place-no-logo'); this.closest('.placelogo').hidden = true;">
             </div>
         </div>
     </td>
@@ -402,7 +402,7 @@ function renderSupabaseRatings(restaurants, scores, reviewers) {
                 <h4>${row.restaurant.comment || ""}</h4>
             </div>
             <div class="placelogo">
-                ${row.restaurant.logo_name ? `<img src="logos/${row.restaurant.logo_name}" alt="${row.restaurant.name}" onerror="this.closest('.placelogo').hidden = true;">` : ""}
+                ${row.restaurant.logo_name ? `<img src="logos/${row.restaurant.logo_name}" alt="${row.restaurant.name}" onerror="this.closest('.place').classList.add('place-no-logo'); this.closest('.placelogo').hidden = true;">` : ""}
             </div>
         </div>
     </td>
